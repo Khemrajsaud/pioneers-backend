@@ -1,0 +1,43 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model News {
+  id             Int      @id @default(autoincrement())
+  title          String   @db.VarChar(255)
+  description    String
+  image_url      String?
+  image_key      String?
+  category       String   @db.VarChar(100)
+  published_by   String   @db.VarChar(150)
+  published_date DateTime @default(now()) @db.Date
+  created_at     DateTime @default(now())
+  view_count     Int      @default(0)
+}
+
+model Gallery {
+  id         Int      @id @default(autoincrement())
+  title      String   @db.VarChar(255)
+  image_url  String
+  image_key  String
+  created_at DateTime @default(now())
+}
+
+model Notice {
+  id            Int      @id @default(autoincrement())
+  title         String   @db.VarChar(255)
+  description   String
+  document_url  String?
+  author        String   @default("Admin") @db.VarChar(100)
+  notice_date   DateTime @default(now()) @db.Date
+  created_at    DateTime @default(now())
+}
+
+
